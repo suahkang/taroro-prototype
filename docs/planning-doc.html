@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>타로로 (Taroro) — 서비스 기획서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   GLOBAL / RESET
+   ======================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-deep: #0A0A1A;
+  --bg-surface: #12122B;
+  --bg-elevated: #1A1A3E;
+  --bg-hover: #222255;
+  --accent-gold: #D4A574;
+  --accent-glow: #E8C99B;
+  --accent-purple: #8B5CF6;
+  --accent-mystic: #6366F1;
+  --text-primary: #F0EDE8;
+  --text-secondary: #9B97A8;
+  --text-muted: #5E5A6E;
+  --text-gold: #D4A574;
+  --success: #34D399;
+  --warning: #FBBF24;
+  --error: #F87171;
+}
+
+/* ========================================
+   PAGE SETUP (A4)
+   ======================================== */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-size: 10.5pt;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 20mm 22mm;
+  position: relative;
+  background: var(--bg-deep);
+  overflow: hidden;
+  page-break-after: always;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(139,92,246,0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(212,165,116,0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Page header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(212,165,116,0.15);
+  position: relative;
+  z-index: 1;
+}
+.page-header .logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 9pt;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+}
+.page-header .chapter {
+  font-size: 8pt;
+  color: var(--text-muted);
+}
+
+/* ========================================
+   COVER PAGE
+   ======================================== */
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0;
+  position: relative;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(139,92,246,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 60%, rgba(212,165,116,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 20% 20%, rgba(99,102,241,0.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(212,165,116,0.04) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Stars on cover */
+.stars {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--accent-glow);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+.star:nth-child(1) { top: 8%; left: 15%; opacity: 0.6; }
+.star:nth-child(2) { top: 12%; left: 78%; width: 3px; height: 3px; opacity: 0.5; }
+.star:nth-child(3) { top: 22%; left: 42%; opacity: 0.3; }
+.star:nth-child(4) { top: 18%; left: 88%; opacity: 0.4; }
+.star:nth-child(5) { top: 35%; left: 8%; width: 3px; height: 3px; opacity: 0.5; }
+.star:nth-child(6) { top: 45%; left: 92%; opacity: 0.3; }
+.star:nth-child(7) { top: 55%; left: 25%; opacity: 0.4; }
+.star:nth-child(8) { top: 62%; left: 72%; width: 3px; height: 3px; opacity: 0.6; }
+.star:nth-child(9) { top: 75%; left: 55%; opacity: 0.3; }
+.star:nth-child(10) { top: 82%; left: 12%; opacity: 0.5; }
+.star:nth-child(11) { top: 88%; left: 85%; opacity: 0.3; }
+.star:nth-child(12) { top: 5%; left: 50%; width: 3px; height: 3px; opacity: 0.4; }
+.star:nth-child(13) { top: 30%; left: 65%; opacity: 0.35; }
+.star:nth-child(14) { top: 68%; left: 38%; width: 3px; height: 3px; opacity: 0.45; }
+.star:nth-child(15) { top: 92%; left: 45%; opacity: 0.3; }
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+}
+.cover-moon {
+  font-size: 48pt;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+.cover-divider-top {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  margin: 0 auto 30px;
+}
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 36pt;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+}
+.cover-title-kr {
+  font-size: 16pt;
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: 12px;
+  margin-bottom: 32px;
+}
+.cover-subtitle {
+  font-size: 12pt;
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 48px;
+  line-height: 1.8;
+}
+.cover-divider {
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  margin: 0 auto 48px;
+}
+.cover-meta {
+  font-size: 9pt;
+  color: var(--text-muted);
+  line-height: 2;
+}
+.cover-meta strong {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.cover-badge {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 6px 20px;
+  border: 1px solid rgba(212,165,116,0.3);
+  border-radius: 20px;
+  font-size: 8pt;
+  color: var(--accent-gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20pt;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+h1 .chapter-num {
+  font-size: 11pt;
+  font-weight: 400;
+  color: var(--accent-purple);
+  display: block;
+  margin-bottom: 4px;
+  font-family: 'Noto Sans KR', sans-serif;
+  letter-spacing: 3px;
+}
+h2 {
+  font-size: 12pt;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 20px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(139,92,246,0.15);
+}
+h3 {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--accent-glow);
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+h4 {
+  font-size: 10pt;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+p {
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-intro {
+  font-size: 10pt;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-purple);
+  font-style: italic;
+}
+
+/* ========================================
+   TABLES
+   ======================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 9pt;
+  position: relative;
+  z-index: 1;
+}
+thead th {
+  background: var(--bg-elevated);
+  color: var(--accent-gold);
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 8.5pt;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid rgba(212,165,116,0.2);
+}
+tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: top;
+}
+tbody tr:hover {
+  background: rgba(139,92,246,0.03);
+}
+tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.01);
+}
+.cell-highlight {
+  color: var(--accent-gold);
+  font-weight: 500;
+}
+.cell-check {
+  color: var(--success);
+}
+.cell-x {
+  color: var(--error);
+  opacity: 0.7;
+}
+.cell-partial {
+  color: var(--warning);
+}
+
+/* ========================================
+   CARDS / PANELS
+   ======================================== */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 14px 0;
+  position: relative;
+  z-index: 1;
+}
+.card-gold {
+  border-color: rgba(212,165,116,0.2);
+  background: linear-gradient(135deg, rgba(212,165,116,0.05) 0%, var(--bg-surface) 100%);
+}
+.card-purple {
+  border-color: rgba(139,92,246,0.15);
+}
+.card-title {
+  font-size: 10pt;
+  font-weight: 600;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+  position: relative;
+  z-index: 1;
+}
+.card-grid-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Stat cards */
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 22pt;
+  font-weight: 700;
+  color: var(--accent-gold);
+  line-height: 1.2;
+}
+.stat-label {
+  font-size: 8.5pt;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+.stat-sub {
+  font-size: 7.5pt;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Feature list */
+.feature-list {
+  list-style: none;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+.feature-list li {
+  padding: 8px 0 8px 24px;
+  position: relative;
+  font-size: 9.5pt;
+}
+.feature-list li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--accent-gold);
+  font-size: 8pt;
+}
+
+/* Numbered list */
+.num-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: numlist;
+  position: relative;
+  z-index: 1;
+}
+.num-list li {
+  padding: 6px 0 6px 32px;
+  position: relative;
+  font-size: 9.5pt;
+  counter-increment: numlist;
+}
+.num-list li::before {
+  content: counter(numlist);
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(212,165,116,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8pt;
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* ========================================
+   CHARTS (CSS-only)
+   ======================================== */
+.bar-chart {
+  position: relative;
+  z-index: 1;
+  margin: 16px 0;
+}
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.bar-label {
+  width: 90px;
+  font-size: 8.5pt;
+  color: var(--text-secondary);
+  text-align: right;
+  padding-right: 12px;
+  flex-shrink: 0;
+}
+.bar-track {
+  flex: 1;
+  height: 24px;
+  background: var(--bg-surface);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 8pt;
+  font-weight: 600;
+  color: var(--bg-deep);
+  transition: width 0.3s;
+}
+.bar-fill.gold { background: linear-gradient(90deg, var(--accent-gold), var(--accent-glow)); }
+.bar-fill.purple { background: linear-gradient(90deg, var(--accent-purple), var(--accent-mystic)); }
+.bar-fill.teal { background: linear-gradient(90deg, #34D399, #6EE7B7); }
+
+/* Positioning map */
+.pos-map {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background: var(--bg-surface);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  margin: 16px 0;
+  z-index: 1;
+}
+.pos-map .axis-x {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+}
+.pos-map .axis-y {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  bottom: 5%;
+  width: 1px;
+  background: rgba(255,255,255,0.08);
+}
+.pos-map .axis-label {
+  position: absolute;
+  font-size: 7.5pt;
+  color: var(--text-muted);
+}
+.pos-map .axis-label.top { top: 6%; left: 50%; transform: translateX(-50%); }
+.pos-map .axis-label.bottom { bottom: 4%; left: 50%; transform: translateX(-50%); }
+.pos-map .axis-label.left { left: 3%; top: 50%; transform: translateY(-50%); }
+.pos-map .axis-label.right { right: 3%; top: 50%; transform: translateY(-50%); }
+.pos-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.pos-dot .dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin: 0 auto 3px;
+}
+.pos-dot .dot-label {
+  font-size: 7.5pt;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.pos-dot.ours .dot {
+  width: 14px; height: 14px;
+  box-shadow: 0 0 12px rgba(212,165,116,0.5);
+}
+.pos-dot.ours .dot-label {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* ========================================
+   QUOTE / HIGHLIGHT
+   ======================================== */
+.quote {
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent-gold);
+  background: rgba(212,165,116,0.04);
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 1;
+}
+.highlight-box {
+  background: rgba(212,165,116,0.06);
+  border: 1px solid rgba(212,165,116,0.15);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 14px 0;
+  position: relative;
+  z-index: 1;
+}
+.highlight-box .hl-title {
+  font-size: 9pt;
+  font-weight: 600;
+  color: var(--accent-gold);
+  margin-bottom: 6px;
+}
+
+/* ========================================
+   COLOR SWATCHES
+   ======================================== */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+  position: relative;
+  z-index: 1;
+}
+.swatch {
+  text-align: center;
+}
+.swatch-box {
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 4px;
+}
+.swatch-name {
+  font-size: 7.5pt;
+  color: var(--text-secondary);
+}
+.swatch-hex {
+  font-size: 7pt;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+/* ========================================
+   TIMELINE
+   ======================================== */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+  margin: 16px 0;
+  z-index: 1;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-gold), var(--accent-purple));
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 18px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -21px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  border: 2px solid var(--bg-deep);
+}
+.timeline-item .tl-title {
+  font-size: 10pt;
+  font-weight: 600;
+  color: var(--accent-glow);
+  margin-bottom: 2px;
+}
+.timeline-item .tl-period {
+  font-size: 8pt;
+  color: var(--accent-purple);
+  margin-bottom: 4px;
+}
+.timeline-item .tl-desc {
+  font-size: 9pt;
+  color: var(--text-secondary);
+}
+
+/* ========================================
+   SCREEN MOCKUP
+   ======================================== */
+.phone-frame {
+  width: 180px;
+  background: var(--bg-surface);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 12px 10px;
+  position: relative;
+  z-index: 1;
+}
+.phone-frame .notch {
+  width: 60px;
+  height: 6px;
+  background: var(--bg-deep);
+  border-radius: 3px;
+  margin: 0 auto 8px;
+}
+.phone-frame .screen {
+  background: var(--bg-deep);
+  border-radius: 12px;
+  padding: 8px;
+  min-height: 300px;
+  font-size: 6.5pt;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.phone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   PRICING TABLE
+   ======================================== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+  position: relative;
+  z-index: 1;
+}
+.price-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.price-card.featured {
+  border-color: rgba(212,165,116,0.3);
+  background: linear-gradient(135deg, rgba(212,165,116,0.08) 0%, var(--bg-surface) 100%);
+}
+.price-card .price-tier {
+  font-size: 8pt;
+  color: var(--accent-purple);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.price-card .price-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 18pt;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+.price-card .price-period {
+  font-size: 8pt;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.price-card .price-features {
+  list-style: none;
+  padding: 0;
+  font-size: 8pt;
+  color: var(--text-secondary);
+  text-align: left;
+}
+.price-card .price-features li {
+  padding: 3px 0;
+  padding-left: 14px;
+  position: relative;
+}
+.price-card .price-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--success);
+  font-size: 8pt;
+}
+
+/* ========================================
+   CHAT MOCKUP
+   ======================================== */
+.chat-mock {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 14px 0;
+  position: relative;
+  z-index: 1;
+}
+.chat-bubble {
+  margin-bottom: 10px;
+  max-width: 85%;
+}
+.chat-bubble.ai {
+  background: var(--bg-elevated);
+  border-left: 2px solid var(--accent-gold);
+  border-radius: 4px 12px 12px 12px;
+  padding: 10px 14px;
+  font-size: 8.5pt;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+.chat-bubble.user {
+  background: rgba(139,92,246,0.12);
+  border-radius: 12px 4px 12px 12px;
+  padding: 10px 14px;
+  font-size: 8.5pt;
+  color: var(--text-primary);
+  margin-left: auto;
+  text-align: right;
+  line-height: 1.6;
+}
+.chat-bubble .sender {
+  font-size: 7.5pt;
+  color: var(--accent-gold);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+/* ========================================
+   RISK TABLE
+   ======================================== */
+.risk-high { color: var(--error); font-weight: 600; }
+.risk-medium { color: var(--warning); font-weight: 600; }
+.risk-low { color: var(--success); font-weight: 600; }
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.page-footer {
+  position: absolute;
+  bottom: 15mm;
+  left: 22mm;
+  right: 22mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7pt;
+  color: var(--text-muted);
+  z-index: 1;
+}
+
+/* ========================================
+   PRINT OVERRIDES
+   ======================================== */
+@media print {
+  body { background: var(--bg-deep); }
+  .page {
+    margin: 0;
+    page-break-after: always;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ========================================
+   UTILITY
+   ======================================== */
+.gold { color: var(--accent-gold); }
+.purple { color: var(--accent-purple); }
+.muted { color: var(--text-muted); }
+.text-sm { font-size: 8.5pt; }
+.text-xs { font-size: 7.5pt; }
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.mb-sm { margin-bottom: 6px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 7.5pt;
+  font-weight: 500;
+  background: rgba(139,92,246,0.12);
+  color: var(--accent-purple);
+  margin-right: 4px;
+}
+.tag-gold {
+  background: rgba(212,165,116,0.12);
+  color: var(--accent-gold);
+}
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,165,116,0.15), transparent);
+  margin: 18px 0;
+  position: relative;
+  z-index: 1;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+.content { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     COVER PAGE
+     ============================================================ -->
+<div class="page cover">
+  <div class="stars">
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+  </div>
+  <div class="cover-content">
+    <div class="cover-moon">🌙</div>
+    <div class="cover-divider-top"></div>
+    <div class="cover-title">TARORO</div>
+    <div class="cover-title-kr">타 로 로</div>
+    <div class="cover-subtitle">
+      AI 기반 개인화 타로 리딩 서비스<br>
+      <span style="font-size:10pt; color:var(--text-muted);">서비스 기획서 v1.0</span>
+    </div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <strong>Date</strong>&nbsp;&nbsp;2026.03.20<br>
+      <strong>Team</strong>&nbsp;&nbsp;엔시온 본부<br>
+      <strong>Classification</strong>&nbsp;&nbsp;Confidential
+    </div>
+    <div class="cover-badge">SERVICE PLANNING DOCUMENT</div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span></span>
+  </div>
+</div>
+
+<!-- ============================================================
+     TABLE OF CONTENTS
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">목차</span>
+  </div>
+  <div class="content">
+    <h1 style="margin-bottom:24px;">Contents</h1>
+    <table style="font-size:10pt;">
+      <tbody>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">01</span> 서비스 개요</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">03</td></tr>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">02</span> 시장 분석</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">04</td></tr>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">03</span> 경쟁사 분석</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">05</td></tr>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">04</span> 차별화 전략</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">06</td></tr>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">05</span> AI 프롬프트 설계</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">07</td></tr>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">06</span> 디자인 가이드</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">08</td></tr>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">07</span> 핵심 인터랙션</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">10</td></tr>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">08</span> 비즈니스 모델 &amp; 수익 시뮬레이션</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">11</td></tr>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">09</span> Go-to-Market 전략</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">12</td></tr>
+        <tr><td style="padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">10</span> 로드맵</td><td style="text-align:right; color:var(--text-muted); padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.04);">13</td></tr>
+        <tr><td style="padding:12px 0;"><span class="gold" style="font-family:'Playfair Display',serif; margin-right:12px;">11</span> 리스크 &amp; 대응</td><td style="text-align:right; color:var(--text-muted); padding:12px 0;">14</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>2</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     01. 서비스 개요
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">01 — 서비스 개요</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 01</span>서비스 개요</h1>
+
+    <div class="section-intro">
+      매일 아침, 당신만의 카드를 뽑아보세요.<br>
+      루나가 오늘의 이야기를 들려드립니다.
+    </div>
+
+    <h2>한줄 정의</h2>
+    <div class="highlight-box">
+      <p style="font-size:11pt; text-align:center; margin:0; color:var(--text-primary);">
+        <strong style="color:var(--accent-gold);">타로로(Taroro)</strong>는
+        AI 타로 리더 <strong>'루나'</strong>가 매일 개인화된 타로 리딩과<br>
+        심층 상담을 제공하는 <strong>모바일 퍼스트 타로 서비스</strong>입니다.
+      </p>
+    </div>
+
+    <h2>핵심 가치</h2>
+    <div class="card-grid">
+      <div class="card card-gold" style="text-align:center;">
+        <div style="font-size:24pt; margin-bottom:8px;">🔮</div>
+        <div class="card-title">AI Native Interpretation</div>
+        <p class="text-sm" style="color:var(--text-secondary); margin:0;">카드 간 관계를 읽는 맥락 해석.<br>구체적 시간대와 행동까지 제안.</p>
+      </div>
+      <div class="card card-gold" style="text-align:center;">
+        <div style="font-size:24pt; margin-bottom:8px;">✨</div>
+        <div class="card-title">Mystical Experience</div>
+        <p class="text-sm" style="color:var(--text-secondary); margin:0;">앱을 여는 순간 다른 세계.<br>카드 뒤집기, 별빛 파티클, 골드 글로우.</p>
+      </div>
+      <div class="card card-gold" style="text-align:center;">
+        <div style="font-size:24pt; margin-bottom:8px;">🌙</div>
+        <div class="card-title">Daily Ritual</div>
+        <p class="text-sm" style="color:var(--text-secondary); margin:0;">매일 열고 싶은 첫 화면.<br>오늘의 카드가 앱을 여는 이유.</p>
+      </div>
+    </div>
+
+    <h2>타겟 사용자</h2>
+    <div class="two-col">
+      <div>
+        <h3>Primary — MZ세대 여성 (20~35세)</h3>
+        <ul class="feature-list">
+          <li>운세/타로에 관심 있지만 점집 방문은 부담</li>
+          <li>MBTI, 심리테스트 등 자기탐색 콘텐츠 즐김</li>
+          <li>카카오톡/인스타 공유 활발</li>
+          <li>월 5,000~10,000원 유료 콘텐츠 지불 의향</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Secondary — 자기계발 관심층 (25~45세)</h3>
+        <ul class="feature-list">
+          <li>진로/이직/대인관계 고민을 타로로 정리</li>
+          <li>사주/명리학에도 관심</li>
+          <li>AI 기반 서비스에 거부감 없음</li>
+          <li>프리미엄 월정액 지불 가능</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card" style="background:rgba(139,92,246,0.05); border-color:rgba(139,92,246,0.15);">
+      <div class="flex-between">
+        <div>
+          <div class="text-xs purple" style="letter-spacing:2px; margin-bottom:4px;">UNIQUE SELLING POINT</div>
+          <p style="margin:0; font-size:10pt;">"콘텐츠는 많은데 감성이 없다" — 기존 운세앱의 공통 약점을<br><strong class="gold">AI 네이티브 해석 + 몰입형 UX</strong>로 정면 돌파합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>3</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     02. 시장 분석
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">02 — 시장 분석</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 02</span>시장 분석</h1>
+
+    <div class="section-intro">
+      국내 점술 시장은 1.4조원 규모. 그 중 모바일 운세 시장은 빠르게 성장하며<br>
+      MZ세대의 비대면 운세 소비가 새로운 성장 동력이 되고 있습니다.
+    </div>
+
+    <h2>시장 규모</h2>
+    <div class="card-grid">
+      <div class="stat-card">
+        <div class="stat-number">1.4조</div>
+        <div class="stat-label">국내 점술 시장 규모</div>
+        <div class="stat-sub">오프라인 + 온라인 합산</div>
+      </div>
+      <div class="stat-card" style="border-color:rgba(212,165,116,0.2);">
+        <div class="stat-number">3,000억</div>
+        <div class="stat-label">모바일 운세 시장</div>
+        <div class="stat-sub">연평균 15% 성장</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">67%</div>
+        <div class="stat-label">MZ세대 운세 경험률</div>
+        <div class="stat-sub">비대면 선호 비율 82%</div>
+      </div>
+    </div>
+
+    <h2>MZ세대 비대면 운세 트렌드</h2>
+    <div class="two-col">
+      <div>
+        <h3>시장 성장 드라이버</h3>
+        <ul class="feature-list">
+          <li><strong>MBTI 세대효과</strong> — 자기탐색 콘텐츠에 익숙한 세대가 타로/운세로 확장</li>
+          <li><strong>비대면 전환</strong> — 코로나 이후 오프라인 점집 방문 감소, 앱 전환 가속</li>
+          <li><strong>콘텐츠 소비 패턴</strong> — "오늘의 운세" = 매일 소비하는 마이크로 콘텐츠</li>
+          <li><strong>AI 수용도</strong> — ChatGPT 세대, AI 상담에 거부감 낮음</li>
+        </ul>
+      </div>
+      <div>
+        <h3>소비 행태 변화</h3>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <div class="bar-label">앱 타로</div>
+            <div class="bar-track"><div class="bar-fill gold" style="width:72%;">72%</div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">온라인 상담</div>
+            <div class="bar-track"><div class="bar-fill purple" style="width:58%;">58%</div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">오프라인 점집</div>
+            <div class="bar-track"><div class="bar-fill teal" style="width:34%;">34%</div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">전화 상담</div>
+            <div class="bar-track"><div class="bar-fill purple" style="width:21%;">21%</div></div>
+          </div>
+        </div>
+        <p class="text-xs muted" style="text-align:right;">MZ세대 운세 이용 경로 비율 (중복 응답)</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>TAM / SAM / SOM</h2>
+    <div class="card-grid">
+      <div class="stat-card">
+        <div class="stat-number" style="font-size:16pt;">1.4조</div>
+        <div class="stat-label" style="color:var(--accent-purple);">TAM</div>
+        <div class="stat-sub">국내 전체 점술 시장</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" style="font-size:16pt;">3,000억</div>
+        <div class="stat-label" style="color:var(--accent-purple);">SAM</div>
+        <div class="stat-sub">모바일 운세/타로 앱 시장</div>
+      </div>
+      <div class="stat-card" style="border-color:rgba(212,165,116,0.2);">
+        <div class="stat-number" style="font-size:16pt;">150억</div>
+        <div class="stat-label" style="color:var(--accent-gold);">SOM</div>
+        <div class="stat-sub">AI 타로 특화 시장 (12개월)</div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="hl-title">핵심 기회</div>
+      <p style="margin:0; font-size:9pt; color:var(--text-secondary);">
+        기존 운세앱은 <strong>정보 나열형</strong>이며, AI 네이티브 타로 앱은 국내에 부재합니다.
+        MZ세대는 "AI 상담"에 익숙하고, 감성적 UX를 제공하는 타로 서비스에 대한 수요가 명확합니다.
+        <strong class="gold">AI + 감성 콘텐츠</strong>의 결합 지점이 우리의 진입 기회입니다.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>4</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     03. 경쟁사 분석
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">03 — 경쟁사 분석</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 03</span>경쟁사 분석</h1>
+
+    <div class="section-intro">
+      주요 5개 경쟁 서비스를 AI 해석 품질, 사용자 경험, 감성 디자인 3축으로 분석합니다.
+    </div>
+
+    <h2>경쟁사 비교표</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%;">서비스</th>
+          <th style="width:12%;">MAU</th>
+          <th style="width:15%;">핵심 강점</th>
+          <th style="width:15%;">핵심 약점</th>
+          <th style="width:11%;">AI 해석</th>
+          <th style="width:11%;">감성 UX</th>
+          <th style="width:11%;">가격</th>
+          <th style="width:11%;">콘텐츠</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cell-highlight">마이타로</td>
+          <td>30만</td>
+          <td>AI 채팅 UX<br>카드 애니메이션</td>
+          <td>메뉴 복잡<br>신비감 부족</td>
+          <td class="cell-partial">△</td>
+          <td class="cell-partial">△</td>
+          <td>중간</td>
+          <td>사주+타로+MBTI</td>
+        </tr>
+        <tr>
+          <td class="cell-highlight">점신</td>
+          <td>95만</td>
+          <td>MAU 최대<br>개인화 보고서</td>
+          <td>디자인 올드<br>광고 과다</td>
+          <td class="cell-x">✕</td>
+          <td class="cell-x">✕</td>
+          <td>광고+유료</td>
+          <td>점술 전 분야</td>
+        </tr>
+        <tr>
+          <td class="cell-highlight">포스텔러</td>
+          <td>60만</td>
+          <td>콘텐츠 큐레이션<br>카톡 유사 UX</td>
+          <td>콘텐츠 과잉<br>필터 부족</td>
+          <td class="cell-x">✕</td>
+          <td class="cell-partial">△</td>
+          <td>코인 충전</td>
+          <td>6,000건+</td>
+        </tr>
+        <tr>
+          <td class="cell-highlight">헬로우봇</td>
+          <td>40만</td>
+          <td>챗봇 친숙<br>다양한 캐릭터</td>
+          <td>타로 전문성 낮음<br>해석 얕음</td>
+          <td class="cell-partial">△</td>
+          <td class="cell-partial">△</td>
+          <td>무료+광고</td>
+          <td>타로+심리+잡담</td>
+        </tr>
+        <tr>
+          <td class="cell-highlight">홍카페</td>
+          <td>15만</td>
+          <td>전문가 연결<br>프리미엄 브랜드</td>
+          <td>높은 가격<br>예약 필요</td>
+          <td class="cell-x">✕</td>
+          <td class="cell-check">○</td>
+          <td>고가 (3~5만)</td>
+          <td>1:1 전문 상담</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>포지셔닝 맵</h2>
+    <div class="pos-map">
+      <div class="axis-x"></div>
+      <div class="axis-y"></div>
+      <div class="axis-label top">콘텐츠 중심</div>
+      <div class="axis-label bottom">기능 중심</div>
+      <div class="axis-label left">전문가<br>중심</div>
+      <div class="axis-label right">AI<br>중심</div>
+
+      <!-- 점신: 전문가+콘텐츠 -->
+      <div class="pos-dot" style="left:30%; top:25%;">
+        <div class="dot" style="background:var(--accent-purple);"></div>
+        <div class="dot-label">점신</div>
+      </div>
+      <!-- 포스텔러: 전문가+콘텐츠 (약간 오른쪽) -->
+      <div class="pos-dot" style="left:38%; top:30%;">
+        <div class="dot" style="background:var(--accent-mystic);"></div>
+        <div class="dot-label">포스텔러</div>
+      </div>
+      <!-- 홍카페: 전문가+기능 -->
+      <div class="pos-dot" style="left:20%; top:65%;">
+        <div class="dot" style="background:var(--text-muted);"></div>
+        <div class="dot-label">홍카페</div>
+      </div>
+      <!-- 마이타로: AI 쪽, 기능 중심 -->
+      <div class="pos-dot" style="left:68%; top:55%;">
+        <div class="dot" style="background:var(--accent-mystic);"></div>
+        <div class="dot-label">마이타로</div>
+      </div>
+      <!-- 헬로우봇: AI 쪽, 중간 -->
+      <div class="pos-dot" style="left:72%; top:38%;">
+        <div class="dot" style="background:var(--text-muted);"></div>
+        <div class="dot-label">헬로우봇</div>
+      </div>
+      <!-- 타로로: AI + 콘텐츠(감성) -->
+      <div class="pos-dot ours" style="left:82%; top:22%;">
+        <div class="dot" style="background:var(--accent-gold);"></div>
+        <div class="dot-label">타로로 ★</div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="hl-title">우리의 빈 자리</div>
+      <p style="margin:0; font-size:9pt; color:var(--text-secondary);">
+        AI 중심 × 감성 콘텐츠 영역은 <strong class="gold">완전한 블루오션</strong>입니다.
+        마이타로가 AI를 활용하지만 "실용앱" 느낌이고, 점신/포스텔러는 콘텐츠가 풍부하지만 AI가 없습니다.
+        <strong>AI 네이티브 해석 + 몰입형 감성 UX</strong>의 교차점이 타로로의 포지션입니다.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>5</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     04. 차별화 전략
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">04 — 차별화 전략</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 04</span>차별화 전략</h1>
+
+    <div class="section-intro">
+      AI 해석 품질, 감성 가격 설계, 콘텐츠 중독성 — 세 가지 축으로 경쟁 우위를 확보합니다.
+    </div>
+
+    <h2>1. AI 해석 품질 — "카드를 읽는 것이 아니라 이야기를 만든다"</h2>
+    <div class="two-col">
+      <div>
+        <h3>기존 AI 타로의 한계</h3>
+        <ul class="feature-list">
+          <li>카드 3장을 각각 독립 해석 → 맥락 단절</li>
+          <li>"새로운 시작이 다가옵니다" 수준의 모호한 조언</li>
+          <li>부정 카드 출현 시 공포 조성 또는 무시</li>
+          <li>MBTI/사주 연동 시 단순 정보 나열</li>
+        </ul>
+      </div>
+      <div>
+        <h3>타로로의 접근</h3>
+        <ul class="feature-list">
+          <li><strong class="gold">카드 간 관계 해석</strong> — "1번에서 ○○이 나왔기 때문에, 3번의 ○○은 특히..."</li>
+          <li><strong class="gold">구체적 행동 제안</strong> — 시간대, 행동, 감정을 특정</li>
+          <li><strong class="gold">건설적 리프레이밍</strong> — Tower = 필요한 붕괴, 성장의 기회</li>
+          <li><strong class="gold">MBTI 심층 연동</strong> — 유형별 소통 방식까지 코칭</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>2. 가격 설계 — "무료로 시작, 가치로 전환"</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-amount">무료</div>
+        <div class="price-period">매일 제공</div>
+        <ul class="price-features">
+          <li>오늘의 카드 1장 (데일리 리딩)</li>
+          <li>기본 한줄 해석</li>
+          <li>주간 흐름 요약</li>
+          <li>결과 SNS 공유</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tier">Per Reading</div>
+        <div class="price-amount">1,000~3,000</div>
+        <div class="price-period">건당 결제</div>
+        <ul class="price-features">
+          <li>3카드 스프레드 심층 해석</li>
+          <li>루나와 후속 대화 (5회)</li>
+          <li>MBTI/사주 연동 해석</li>
+          <li>결과 저장 및 공유</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Monthly Pass</div>
+        <div class="price-amount">6,900</div>
+        <div class="price-period">월 구독</div>
+        <ul class="price-features">
+          <li>무제한 3카드 리딩</li>
+          <li>루나와 무제한 대화</li>
+          <li>주간 심층 리포트</li>
+          <li>모닝 리딩 알림</li>
+          <li>과거 리딩 AI 분석</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>3. 콘텐츠 중독성 — "매일 돌아오는 이유"</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-title">🌅 모닝 리딩</div>
+        <p class="text-sm" style="color:var(--text-secondary); margin:0;">매일 아침 8시 푸시.<br>"오늘의 에너지를 확인하세요."<br>카드 1장 → 한줄 메시지.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🃏 데일리 3카드</div>
+        <p class="text-sm" style="color:var(--text-secondary); margin:0;">과거/현재/미래 스프레드.<br>루나의 심층 해석 + 키워드.<br>후속 대화로 확장 가능.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 주간 리포트</div>
+        <p class="text-sm" style="color:var(--text-secondary); margin:0;">한 주간의 카드 패턴 분석.<br>반복 키워드, 에너지 흐름.<br>"이번 주의 테마는 '전환'."</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="hl-title">리텐션 루프</div>
+      <p style="margin:0; font-size:9pt; color:var(--text-secondary);">
+        <strong>오늘의 카드</strong>(무료) → 궁금하면 <strong>심층 해석</strong>(유료) → 결과 <strong>SNS 공유</strong>(바이럴) → 다음 날 <strong>모닝 푸시</strong>(재방문) → 한 주 쌓이면 <strong>주간 리포트</strong>(습관화) → <strong>월 패스 전환</strong>(수익화)
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>6</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     05. AI 프롬프트 설계
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">05 — AI 프롬프트 설계</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 05</span>AI 프롬프트 설계</h1>
+
+    <div class="section-intro">
+      타로로의 핵심 기술 자산은 AI 해석 프롬프트입니다. 루나 캐릭터와 6가지 해석 원칙이<br>
+      경쟁사 대비 압도적인 해석 품질을 만들어냅니다.
+    </div>
+
+    <h2>루나 캐릭터 설정</h2>
+    <div class="card card-gold">
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="font-size:32pt; flex-shrink:0;">🌙</div>
+        <div>
+          <div class="card-title" style="font-size:11pt;">루나 (Luna) — AI 타로 리더</div>
+          <p class="text-sm" style="color:var(--text-secondary); margin-bottom:6px;">20년 경력의 전문 타로 리더. 따뜻하지만 직설적인 스타일.</p>
+          <p class="text-sm" style="color:var(--text-secondary); margin:0;">
+            <strong>톤앤매너:</strong> 친근하지만 가볍지 않은 언니/오빠 느낌. "~예요", "~거든요" 스타일.<br>
+            <strong>화법:</strong> 공감 먼저, 해석 다음. 이모지 적당히. 한 문장이 너무 길지 않게.<br>
+            <strong>금지:</strong> 의료/법률/재무 조언, 확정적 예언, 타 서비스 비하.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h2>해석 원칙 6가지</h2>
+    <div class="two-col">
+      <div>
+        <ol class="num-list">
+          <li><strong>카드 간 관계를 읽는다</strong><br><span class="text-sm muted">독립 해석 금지. "1번에서 ○○이 나왔기 때문에, 3번 카드의 ○○은 특히 ~한 의미가 강해져요"</span></li>
+          <li><strong>구체적으로 말한다</strong><br><span class="text-sm muted">시간대, 행동, 감정을 특정. "이번 주 안에 작은 신호가 올 거예요"</span></li>
+          <li><strong>행동 제안을 반드시 포함한다</strong><br><span class="text-sm muted">모호한 조언 금지. 실행 가능한 제안만. "이력서를 업데이트하고, 3군데에 지원하세요"</span></li>
+        </ol>
+      </div>
+      <div>
+        <ol class="num-list" style="counter-reset: numlist 3;">
+          <li><strong>공감 먼저, 해석 다음</strong><br><span class="text-sm muted">"그 마음 충분히 이해해요. 카드가 말해주는 건..."</span></li>
+          <li><strong>부정적 카드도 건설적으로</strong><br><span class="text-sm muted">Death/Tower = 변화의 신호, 성장의 기회로 리프레이밍. 단, 현실적 경고는 포함.</span></li>
+          <li><strong>톤앤매너 일관성</strong><br><span class="text-sm muted">친근하되 가볍지 않게. 반말과 존댓말 사이의 균형.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>실제 테스트 결과 — 시나리오 2: 이직 고민</h2>
+    <p class="text-xs muted mb-sm">질문: "회사가 너무 힘들어요. 이직을 해야 할까요? 3년 다녔는데 성장이 없는 느낌이에요."</p>
+    <p class="text-xs mb-sm"><span class="tag">Ten of Swords 정</span> <span class="tag">The Tower 정</span> <span class="tag tag-gold">The Star 정</span></p>
+
+    <div class="chat-mock">
+      <div class="chat-bubble ai">
+        <div class="sender">🌙 루나</div>
+        3년이면 짧지 않은 시간이에요. 그 시간 동안 성장이 없다고 느끼는 건 정말 힘든 일이거든요. 지금 이 질문을 하고 있다는 것 자체가 이미 마음은 정해져 있다는 신호일 수도 있어요.
+      </div>
+      <div class="chat-bubble ai">
+        <div class="sender">🃏 Ten of Swords — 과거</div>
+        솔직하게 말할게요 — 이 카드는 "이미 끝났다"는 카드예요. 무섭게 들리지만 의미는 명확해요: <strong>이 회사에서 받을 수 있는 건 이미 다 받았고, 더 줄 게 없다는 거예요.</strong>
+      </div>
+      <div class="chat-bubble ai">
+        <div class="sender">🃏 The Tower — 현재</div>
+        Tower가 현재 자리에. "이미 끝난 것(Swords) 위에 벼락(Tower)이 친다" = 지금 느끼는 답답함이 폭발 직전이라는 뜻이에요. 근데 Tower는 나쁜 카드가 아니에요. <strong style="color:var(--accent-gold);">필요한 붕괴</strong>거든요.
+      </div>
+      <div class="chat-bubble ai" style="background:rgba(212,165,116,0.06); border-color:rgba(212,165,116,0.3);">
+        <div class="sender">✨ 루나의 한마디</div>
+        세 장이 완벽한 서사를 그리고 있어요: <strong>끝 → 붕괴 → 재탄생.</strong><br><br>
+        이번 달 안에 이력서를 업데이트하고, 관심 있는 곳 3군데에 지원하세요. 다음 곳을 고를 때 연봉만 보지 말고 <strong style="color:var(--accent-gold);">"여기서 나는 뭘 배울 수 있을까?"</strong>를 기준으로 보세요.<br><br>
+        🍀 키워드: <strong>전환</strong>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>7</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     06. 디자인 가이드 (Page 1)
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">06 — 디자인 가이드</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 06</span>디자인 가이드</h1>
+
+    <div class="section-intro">
+      "앱을 여는 순간 다른 세계에 들어온 느낌" — Mystical-First 디자인 철학.
+    </div>
+
+    <h2>컬러 팔레트</h2>
+
+    <h3>Primary — 미드나잇 계열</h3>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-box" style="background:#0A0A1A;"></div>
+        <div class="swatch-name">Deep Background</div>
+        <div class="swatch-hex">#0A0A1A</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#12122B;"></div>
+        <div class="swatch-name">Surface</div>
+        <div class="swatch-hex">#12122B</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#1A1A3E;"></div>
+        <div class="swatch-name">Elevated</div>
+        <div class="swatch-hex">#1A1A3E</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#222255;"></div>
+        <div class="swatch-name">Hover</div>
+        <div class="swatch-hex">#222255</div>
+      </div>
+    </div>
+
+    <h3>Accent — 골드 &amp; 미스틱</h3>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-box" style="background:#D4A574;"></div>
+        <div class="swatch-name">Gold (Primary CTA)</div>
+        <div class="swatch-hex">#D4A574</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#E8C99B;"></div>
+        <div class="swatch-name">Gold Glow</div>
+        <div class="swatch-hex">#E8C99B</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#8B5CF6;"></div>
+        <div class="swatch-name">Purple</div>
+        <div class="swatch-hex">#8B5CF6</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#6366F1;"></div>
+        <div class="swatch-name">Mystic</div>
+        <div class="swatch-hex">#6366F1</div>
+      </div>
+    </div>
+
+    <h3>텍스트 &amp; 시맨틱</h3>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-box" style="background:#F0EDE8;"></div>
+        <div class="swatch-name">Primary Text</div>
+        <div class="swatch-hex">#F0EDE8</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#9B97A8;"></div>
+        <div class="swatch-name">Secondary</div>
+        <div class="swatch-hex">#9B97A8</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#5E5A6E;"></div>
+        <div class="swatch-name">Muted</div>
+        <div class="swatch-hex">#5E5A6E</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#D4A574;"></div>
+        <div class="swatch-name">Gold Text</div>
+        <div class="swatch-hex">#D4A574</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>타이포그래피</h2>
+    <div class="two-col">
+      <div>
+        <h3>한국어</h3>
+        <table>
+          <tbody>
+            <tr><td style="color:var(--accent-gold); font-weight:600;">Display</td><td>Noto Sans KR Bold / 24-32px</td></tr>
+            <tr><td style="color:var(--accent-gold); font-weight:600;">소제목</td><td>Noto Sans KR SemiBold / 18-20px</td></tr>
+            <tr><td style="color:var(--accent-gold); font-weight:600;">본문</td><td>Noto Sans KR Regular / 15-16px</td></tr>
+            <tr><td style="color:var(--accent-gold); font-weight:600;">캡션</td><td>Noto Sans KR Light / 12-13px</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>영어/카드명</h3>
+        <table>
+          <tbody>
+            <tr><td style="color:var(--accent-gold); font-weight:600;">Card Name</td><td><span style="font-family:'Playfair Display',serif;">Playfair Display Bold / 18-22px</span></td></tr>
+            <tr><td style="color:var(--accent-gold); font-weight:600;">Keyword</td><td>Inter Medium / 14px</td></tr>
+            <tr><td style="color:var(--accent-gold); font-weight:600;">해석 본문</td><td>Noto Sans KR / 16px, line-height 1.7</td></tr>
+            <tr><td style="color:var(--accent-gold); font-weight:600;">루나 강조</td><td>Noto Sans KR SemiBold + Gold</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>디자인 원칙 5가지</h2>
+    <div class="card-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap:8px;">
+      <div class="card" style="padding:12px; text-align:center;">
+        <div style="font-size:16pt; margin-bottom:4px;">🔮</div>
+        <div style="font-size:8pt; font-weight:600; color:var(--accent-gold); margin-bottom:2px;">Mystical-First</div>
+        <div style="font-size:7pt; color:var(--text-muted);">다른 세계에<br>들어온 느낌</div>
+      </div>
+      <div class="card" style="padding:12px; text-align:center;">
+        <div style="font-size:16pt; margin-bottom:4px;">✨</div>
+        <div style="font-size:8pt; font-weight:600; color:var(--accent-gold); margin-bottom:2px;">Less is More</div>
+        <div style="font-size:7pt; color:var(--text-muted);">핵심 액션 1개<br>+ 데일리 콘텐츠</div>
+      </div>
+      <div class="card" style="padding:12px; text-align:center;">
+        <div style="font-size:16pt; margin-bottom:4px;">🎭</div>
+        <div style="font-size:8pt; font-weight:600; color:var(--accent-gold); margin-bottom:2px;">Motion=Emotion</div>
+        <div style="font-size:7pt; color:var(--text-muted);">감성 애니메이션<br>이 핵심</div>
+      </div>
+      <div class="card" style="padding:12px; text-align:center;">
+        <div style="font-size:16pt; margin-bottom:4px;">👁️</div>
+        <div style="font-size:8pt; font-weight:600; color:var(--accent-gold); margin-bottom:2px;">읽기 쉬운 신비함</div>
+        <div style="font-size:7pt; color:var(--text-muted);">다크 테마지만<br>가독성 유지</div>
+      </div>
+      <div class="card" style="padding:12px; text-align:center;">
+        <div style="font-size:16pt; margin-bottom:4px;">🌅</div>
+        <div style="font-size:8pt; font-weight:600; color:var(--accent-gold); margin-bottom:2px;">매일 여는 첫화면</div>
+        <div style="font-size:7pt; color:var(--text-muted);">오늘의 카드가<br>앱을 여는 이유</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>8</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     06. 디자인 가이드 (Page 2 — 핵심 화면)
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">06 — 디자인 가이드 (핵심 화면)</span>
+  </div>
+  <div class="content">
+    <h2 class="mt-0">핵심 화면 프로토타입</h2>
+
+    <div class="phone-grid">
+      <!-- 홈 화면 -->
+      <div class="phone-frame">
+        <div class="notch"></div>
+        <div class="screen">
+          <div style="text-align:center; padding:4px 0;">
+            <span style="color:var(--accent-gold); font-size:7pt;">🌙 타로로</span>
+          </div>
+          <div style="text-align:center; padding:16px 0 8px;">
+            <div style="font-size:6pt; color:var(--accent-gold); margin-bottom:4px;">✨ 오늘의 카드 ✨</div>
+            <div style="width:56px; height:80px; margin:0 auto; background:var(--bg-elevated); border:1px solid rgba(212,165,116,0.3); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14pt;">
+              🃏
+            </div>
+            <div style="font-size:5.5pt; color:var(--text-muted); margin-top:6px;">탭하여 오늘의 카드를 확인하세요</div>
+          </div>
+          <div style="padding:8px 4px;">
+            <div style="font-size:5.5pt; color:var(--text-secondary); margin-bottom:4px;">빠른 상담</div>
+            <div style="display:flex; gap:4px;">
+              <div style="flex:1; background:var(--bg-elevated); border-radius:4px; padding:6px 2px; text-align:center; font-size:5pt;">💕<br>연애</div>
+              <div style="flex:1; background:var(--bg-elevated); border-radius:4px; padding:6px 2px; text-align:center; font-size:5pt;">💼<br>진로</div>
+              <div style="flex:1; background:var(--bg-elevated); border-radius:4px; padding:6px 2px; text-align:center; font-size:5pt;">🔮<br>종합</div>
+            </div>
+          </div>
+          <div style="padding:6px 4px;">
+            <div style="background:linear-gradient(135deg, #0A0A1A, #1A1040); border:1px solid rgba(212,165,116,0.15); border-radius:6px; padding:6px;">
+              <div style="font-size:5pt; color:var(--accent-gold);">🌟 이번 주 흐름</div>
+              <div style="font-size:5pt; color:var(--text-muted);">"전환의 시기" →</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-around; padding:6px 0; border-top:1px solid rgba(255,255,255,0.05); margin-top:8px;">
+            <span style="font-size:5pt; color:var(--accent-gold);">🏠</span>
+            <span style="font-size:5pt; color:var(--text-muted);">🃏</span>
+            <span style="font-size:5pt; color:var(--text-muted);">💬</span>
+            <span style="font-size:5pt; color:var(--text-muted);">👤</span>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:7pt; color:var(--accent-gold); margin-top:8px; font-weight:600;">홈 화면</div>
+        <div style="text-align:center; font-size:6pt; color:var(--text-muted);">오늘의 카드 + 빠른 상담</div>
+      </div>
+
+      <!-- 타로 리딩 결과 -->
+      <div class="phone-frame">
+        <div class="notch"></div>
+        <div class="screen">
+          <div style="font-size:6pt; color:var(--text-muted); padding:4px;">← 타로 리딩</div>
+          <div style="text-align:center; padding:4px; font-size:5.5pt; color:var(--text-secondary); font-style:italic;">"이직을 해야 할까요?"</div>
+          <div style="display:flex; justify-content:center; gap:4px; padding:8px 0;">
+            <div style="width:36px; height:52px; background:var(--bg-elevated); border:1px solid rgba(212,165,116,0.2); border-radius:3px; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+              <div style="font-size:8pt;">⚔️</div>
+              <div style="font-size:4pt; color:var(--text-muted);">과거</div>
+            </div>
+            <div style="width:36px; height:52px; background:var(--bg-elevated); border:1px solid rgba(212,165,116,0.2); border-radius:3px; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+              <div style="font-size:8pt;">⚡</div>
+              <div style="font-size:4pt; color:var(--text-muted);">현재</div>
+            </div>
+            <div style="width:36px; height:52px; background:var(--bg-elevated); border:1px solid rgba(212,165,116,0.2); border-radius:3px; display:flex; align-items:center; justify-content:center; flex-direction:column;">
+              <div style="font-size:8pt;">⭐</div>
+              <div style="font-size:4pt; color:var(--text-muted);">미래</div>
+            </div>
+          </div>
+          <div style="padding:4px;">
+            <div style="font-size:5pt; color:var(--accent-gold); margin-bottom:4px;">── 루나의 해석 ──</div>
+            <div style="font-size:5pt; color:var(--text-secondary); line-height:1.5; margin-bottom:4px;">
+              🃏 Ten of Swords — 이미 끝났다는 카드. 이 회사에서 받을 건 다 받았어요.
+            </div>
+            <div style="font-size:5pt; color:var(--text-secondary); line-height:1.5; margin-bottom:4px;">
+              🃏 The Tower — 필요한 붕괴. "부수고 나가라"는 메시지.
+            </div>
+            <div style="font-size:5pt; color:var(--text-secondary); line-height:1.5; margin-bottom:4px;">
+              🃏 The Star — 무너진 뒤에 오는 희망.
+            </div>
+          </div>
+          <div style="background:rgba(212,165,116,0.06); border:1px solid rgba(212,165,116,0.15); border-radius:4px; padding:4px; margin:4px;">
+            <div style="font-size:5pt; color:var(--accent-gold);">✨ 루나의 한마디</div>
+            <div style="font-size:5pt; color:var(--text-secondary);">끝→붕괴→재탄생의 완벽한 서사</div>
+            <div style="font-size:5pt; color:var(--accent-gold);">🍀 전환</div>
+          </div>
+          <div style="display:flex; justify-content:space-around; padding:6px 0; border-top:1px solid rgba(255,255,255,0.05); margin-top:4px;">
+            <span style="font-size:5pt; color:var(--text-muted);">🏠</span>
+            <span style="font-size:5pt; color:var(--accent-gold);">🃏</span>
+            <span style="font-size:5pt; color:var(--text-muted);">💬</span>
+            <span style="font-size:5pt; color:var(--text-muted);">👤</span>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:7pt; color:var(--accent-gold); margin-top:8px; font-weight:600;">타로 리딩 결과</div>
+        <div style="text-align:center; font-size:6pt; color:var(--text-muted);">3카드 스프레드 + 해석</div>
+      </div>
+
+      <!-- AI 채팅 -->
+      <div class="phone-frame">
+        <div class="notch"></div>
+        <div class="screen">
+          <div style="font-size:6pt; color:var(--text-muted); padding:4px;">← 루나와 대화</div>
+          <div style="padding:4px;">
+            <div style="background:var(--bg-elevated); border-left:2px solid var(--accent-gold); border-radius:2px 6px 6px 6px; padding:6px; margin-bottom:6px;">
+              <div style="font-size:4.5pt; color:var(--accent-gold); margin-bottom:2px;">🌙 루나</div>
+              <div style="font-size:5pt; color:var(--text-primary); line-height:1.5;">안녕하세요! 어떤 고민이 있으신가요? 편하게 말씀해 주세요 😊</div>
+            </div>
+            <div style="background:rgba(139,92,246,0.12); border-radius:6px 2px 6px 6px; padding:6px; margin-bottom:6px; margin-left:30px; text-align:right;">
+              <div style="font-size:5pt; color:var(--text-primary); line-height:1.5;">남자친구가 요즘 연락이 뜸해요...</div>
+            </div>
+            <div style="background:var(--bg-elevated); border-left:2px solid var(--accent-gold); border-radius:2px 6px 6px 6px; padding:6px; margin-bottom:6px;">
+              <div style="font-size:4.5pt; color:var(--accent-gold); margin-bottom:2px;">🌙 루나</div>
+              <div style="font-size:5pt; color:var(--text-primary); line-height:1.5;">그 마음 충분히 이해해요. 카드를 한번 볼게요 —</div>
+              <div style="display:flex; gap:2px; margin:4px 0;">
+                <div style="width:20px; height:28px; background:var(--bg-hover); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:6pt;">🏔️</div>
+                <div style="width:20px; height:28px; background:var(--bg-hover); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:6pt;">🍷</div>
+                <div style="width:20px; height:28px; background:var(--bg-hover); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:6pt;">☀️</div>
+              </div>
+              <div style="font-size:5pt; color:var(--text-primary); line-height:1.5;">Hermit이 나왔는데요... 이건 식은 게 아니라 충전 중이에요.</div>
+            </div>
+          </div>
+          <div style="padding:4px; margin-top:auto;">
+            <div style="display:flex; gap:2px; margin-bottom:4px;">
+              <span style="font-size:4.5pt; padding:2px 6px; background:var(--bg-elevated); border-radius:8px; color:var(--text-muted);">타이밍은?</span>
+              <span style="font-size:4.5pt; padding:2px 6px; background:var(--bg-elevated); border-radius:8px; color:var(--text-muted);">상대 마음은?</span>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-around; padding:6px 0; border-top:1px solid rgba(255,255,255,0.05);">
+            <span style="font-size:5pt; color:var(--text-muted);">🏠</span>
+            <span style="font-size:5pt; color:var(--text-muted);">🃏</span>
+            <span style="font-size:5pt; color:var(--accent-gold);">💬</span>
+            <span style="font-size:5pt; color:var(--text-muted);">👤</span>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:7pt; color:var(--accent-gold); margin-top:8px; font-weight:600;">AI 채팅 상담</div>
+        <div style="text-align:center; font-size:6pt; color:var(--text-muted);">루나와 대화형 상담</div>
+      </div>
+
+      <!-- MY 페이지 -->
+      <div class="phone-frame">
+        <div class="notch"></div>
+        <div class="screen">
+          <div style="text-align:center; padding:8px 0 4px;">
+            <div style="width:32px; height:32px; margin:0 auto; background:var(--bg-elevated); border:1px solid rgba(212,165,116,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12pt;">👤</div>
+            <div style="font-size:6pt; color:var(--text-primary); margin-top:4px;">별빛여행자</div>
+            <div style="font-size:5pt; color:var(--accent-gold);">Monthly Pass</div>
+          </div>
+          <div style="padding:4px;">
+            <div style="background:var(--bg-elevated); border-radius:6px; padding:6px; margin-bottom:4px;">
+              <div style="font-size:5pt; color:var(--accent-gold); margin-bottom:4px;">📊 이번 달 리딩 통계</div>
+              <div style="display:flex; justify-content:space-around;">
+                <div style="text-align:center;"><div style="font-size:10pt; color:var(--accent-gold); font-weight:700;">12</div><div style="font-size:4.5pt; color:var(--text-muted);">리딩</div></div>
+                <div style="text-align:center;"><div style="font-size:10pt; color:var(--accent-purple); font-weight:700;">💕</div><div style="font-size:4.5pt; color:var(--text-muted);">최다 주제</div></div>
+                <div style="text-align:center;"><div style="font-size:10pt; color:var(--accent-gold); font-weight:700;">⭐</div><div style="font-size:4.5pt; color:var(--text-muted);">최다 카드</div></div>
+              </div>
+            </div>
+            <div style="padding:4px 0;">
+              <div style="font-size:5pt; color:var(--text-secondary); padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.04);">📋 상담 내역</div>
+              <div style="font-size:5pt; color:var(--text-secondary); padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.04);">💎 구독 관리</div>
+              <div style="font-size:5pt; color:var(--text-secondary); padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.04);">🔔 알림 설정</div>
+              <div style="font-size:5pt; color:var(--text-secondary); padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.04);">🌙 사주 정보</div>
+              <div style="font-size:5pt; color:var(--text-secondary); padding:6px 0;">⚙️ 설정</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-around; padding:6px 0; border-top:1px solid rgba(255,255,255,0.05);">
+            <span style="font-size:5pt; color:var(--text-muted);">🏠</span>
+            <span style="font-size:5pt; color:var(--text-muted);">🃏</span>
+            <span style="font-size:5pt; color:var(--text-muted);">💬</span>
+            <span style="font-size:5pt; color:var(--accent-gold);">👤</span>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:7pt; color:var(--accent-gold); margin-top:8px; font-weight:600;">MY 페이지</div>
+        <div style="text-align:center; font-size:6pt; color:var(--text-muted);">프로필 + 통계 + 설정</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>글래스 효과 &amp; 비주얼 스타일</h2>
+    <div class="two-col">
+      <div>
+        <h3>Glass Panel</h3>
+        <div style="background:rgba(18,18,43,0.85); backdrop-filter:blur(16px); border:1px solid rgba(212,165,116,0.1); border-radius:12px; padding:14px; font-size:8.5pt; color:var(--text-secondary);">
+          반투명 패널 + backdrop blur 16px.<br>
+          모달, 오버레이, 팝업에 적용.<br>
+          골드 미세 보더로 프리미엄 느낌.
+        </div>
+      </div>
+      <div>
+        <h3>Card Shadow System</h3>
+        <div style="font-size:8.5pt; color:var(--text-secondary);">
+          <div style="margin-bottom:6px;"><span class="tag-gold tag">SM</span> <code style="font-size:7.5pt;">0 2px 8px rgba(0,0,0,0.3)</code></div>
+          <div style="margin-bottom:6px;"><span class="tag-gold tag">MD</span> <code style="font-size:7.5pt;">0 4px 16px rgba(0,0,0,0.4)</code></div>
+          <div style="margin-bottom:6px;"><span class="tag-gold tag">LG</span> <code style="font-size:7.5pt;">0 8px 32px rgba(0,0,0,0.5)</code></div>
+          <div><span class="tag-gold tag">GLOW</span> <code style="font-size:7.5pt;">0 0 20px rgba(212,165,116,0.15)</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>9</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     07. 핵심 인터랙션
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">07 — 핵심 인터랙션</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 07</span>핵심 인터랙션</h1>
+
+    <div class="section-intro">
+      Motion = Emotion. 타로로의 모든 인터랙션은 "신비로운 경험"을 위한 감성 장치입니다.
+    </div>
+
+    <h2>1. 카드 뒤집기 애니메이션</h2>
+    <div class="card card-gold">
+      <div class="two-col" style="gap:20px;">
+        <div>
+          <h4 class="mt-0">동작 시퀀스</h4>
+          <ol class="num-list">
+            <li>사용자가 카드 뒷면을 탭</li>
+            <li>카드가 Y축으로 90도 회전 (400ms)</li>
+            <li>90도 지점에서 앞면으로 전환</li>
+            <li>180도까지 회전 완료 (400ms)</li>
+            <li>동시에 scale 1.0 → 1.05 바운스</li>
+            <li>골드 글로우 파티클 발산</li>
+          </ol>
+        </div>
+        <div>
+          <h4 class="mt-0">기술 스펙</h4>
+          <table>
+            <tbody>
+              <tr><td class="cell-highlight">Duration</td><td>800ms</td></tr>
+              <tr><td class="cell-highlight">Transform</td><td>rotateY(180deg)</td></tr>
+              <tr><td class="cell-highlight">Easing</td><td>cubic-bezier(0.34, 1.56, 0.64, 1)</td></tr>
+              <tr><td class="cell-highlight">Scale</td><td>1.0 → 1.05 (bounce)</td></tr>
+              <tr><td class="cell-highlight">Particle</td><td>골드 글로우 발산 (reveal 시점)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h2>2. 별빛 파티클 시스템</h2>
+    <div class="two-col">
+      <div>
+        <p class="text-sm" style="color:var(--text-secondary);">
+          앱 전역에 미세한 별빛 파티클이 떠다닙니다. 배경에 항상 존재하되 콘텐츠를 방해하지 않는 수준.
+        </p>
+        <ul class="feature-list">
+          <li><strong>형태:</strong> 1~3px 원형, 웜 골드/화이트</li>
+          <li><strong>움직임:</strong> 랜덤 위치, 느린 부유</li>
+          <li><strong>투명도:</strong> 0.2~0.5 사이 펄스 (2초 주기)</li>
+          <li><strong>밀도:</strong> 화면당 15~20개</li>
+          <li><strong>특수:</strong> 카드 뒤집기 시 집중 발산</li>
+        </ul>
+      </div>
+      <div>
+        <div style="background:var(--bg-surface); border-radius:12px; height:160px; position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.05);">
+          <div style="position:absolute; width:2px; height:2px; background:var(--accent-glow); border-radius:50%; top:20%; left:30%; opacity:0.5;"></div>
+          <div style="position:absolute; width:3px; height:3px; background:var(--accent-glow); border-radius:50%; top:40%; left:60%; opacity:0.3;"></div>
+          <div style="position:absolute; width:2px; height:2px; background:#fff; border-radius:50%; top:15%; left:75%; opacity:0.4;"></div>
+          <div style="position:absolute; width:3px; height:3px; background:var(--accent-glow); border-radius:50%; top:60%; left:20%; opacity:0.5;"></div>
+          <div style="position:absolute; width:2px; height:2px; background:#fff; border-radius:50%; top:70%; left:80%; opacity:0.3;"></div>
+          <div style="position:absolute; width:2px; height:2px; background:var(--accent-glow); border-radius:50%; top:85%; left:45%; opacity:0.4;"></div>
+          <div style="position:absolute; width:3px; height:3px; background:var(--accent-gold); border-radius:50%; top:35%; left:45%; opacity:0.6;"></div>
+          <div style="position:absolute; bottom:12px; width:100%; text-align:center; font-size:7pt; color:var(--text-muted);">Particle Preview (실제 앱에서는 애니메이션)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>3. 골드 글로우 효과</h2>
+    <div class="card">
+      <div class="two-col" style="gap:20px;">
+        <div>
+          <p class="text-sm" style="color:var(--text-secondary);">
+            CTA 버튼, 중요 텍스트, 루나의 한마디 박스에 적용되는 미세한 골드빛 발광 효과.
+          </p>
+          <table>
+            <tbody>
+              <tr><td class="cell-highlight">Animation</td><td>opacity 0.3 ↔ 0.6, scale 0.98 ↔ 1.02</td></tr>
+              <tr><td class="cell-highlight">Duration</td><td>3s infinite</td></tr>
+              <tr><td class="cell-highlight">Shadow</td><td>0 0 20px rgba(212,165,116,0.15)</td></tr>
+              <tr><td class="cell-highlight">적용 대상</td><td>CTA 버튼, 골드 텍스트, 강조 박스</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center;">
+          <div style="background:var(--accent-gold); color:var(--bg-deep); padding:12px 28px; border-radius:24px; font-weight:600; font-size:10pt; box-shadow:0 0 20px rgba(212,165,116,0.3), 0 0 40px rgba(212,165,116,0.1);">
+            💬 더 자세히 물어보기
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>4. 채팅 UX 흐름</h2>
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:8.5pt;">
+        <div style="background:var(--bg-elevated); padding:6px 12px; border-radius:8px; color:var(--accent-gold);">질문 입력</div>
+        <div style="color:var(--text-muted);">→</div>
+        <div style="background:var(--bg-elevated); padding:6px 12px; border-radius:8px; color:var(--accent-purple);">루나 공감 (300ms fade-in)</div>
+        <div style="color:var(--text-muted);">→</div>
+        <div style="background:var(--bg-elevated); padding:6px 12px; border-radius:8px; color:var(--accent-gold);">카드 배치 (순차 등장)</div>
+        <div style="color:var(--text-muted);">→</div>
+        <div style="background:var(--bg-elevated); padding:6px 12px; border-radius:8px; color:var(--accent-purple);">카드별 해석</div>
+        <div style="color:var(--text-muted);">→</div>
+        <div style="background:rgba(212,165,116,0.1); border:1px solid rgba(212,165,116,0.2); padding:6px 12px; border-radius:8px; color:var(--accent-gold);">루나의 한마디 (골드 강조)</div>
+        <div style="color:var(--text-muted);">→</div>
+        <div style="background:var(--bg-elevated); padding:6px 12px; border-radius:8px; color:var(--text-secondary);">추천 질문 칩</div>
+      </div>
+    </div>
+
+    <h2>인터랙션 스펙 요약</h2>
+    <table>
+      <thead>
+        <tr><th>인터랙션</th><th>애니메이션</th><th>Duration</th><th>Easing</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>카드 뒤집기</td><td>rotateY(180deg) + scale(1.05)</td><td>800ms</td><td>bounce</td></tr>
+        <tr><td>카드 순차 등장</td><td>translateY(30→0) + fadeIn</td><td>500ms each</td><td>smooth</td></tr>
+        <tr><td>골드 글로우 펄스</td><td>opacity + scale pulse</td><td>3s infinite</td><td>default</td></tr>
+        <tr><td>별빛 파티클</td><td>random position, opacity pulse</td><td>continuous</td><td>linear</td></tr>
+        <tr><td>버튼 프레스</td><td>scale(0.97) + shadow 감소</td><td>150ms</td><td>fast</td></tr>
+        <tr><td>채팅 메시지</td><td>translateY(10→0) + fadeIn</td><td>300ms</td><td>smooth</td></tr>
+        <tr><td>카드 선택</td><td>lift(translateY -8px) + glow</td><td>200ms</td><td>bounce</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>10</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     08. 비즈니스 모델 & 수익 시뮬레이션
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">08 — 비즈니스 모델</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 08</span>비즈니스 모델 &amp; 수익 시뮬레이션</h1>
+
+    <div class="section-intro">
+      무료 데일리 리딩으로 MAU를 확보하고, 건당 결제와 월 패스로 수익화합니다.
+    </div>
+
+    <h2>가격 구조</h2>
+    <table>
+      <thead>
+        <tr><th>티어</th><th>가격</th><th>포함 기능</th><th>수익 기여</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="cell-highlight">Free</td><td>무료</td><td>오늘의 카드 1장 + 한줄 해석 + 주간 요약</td><td>바이럴 / 전환 유도</td></tr>
+        <tr><td class="cell-highlight">Per Reading</td><td>1,000~3,000원</td><td>3카드 심층 해석 + 후속 대화 5회 + MBTI 연동</td><td>전체 매출의 40%</td></tr>
+        <tr><td class="cell-highlight">Monthly Pass</td><td>6,900원/월</td><td>무제한 리딩 + 무제한 대화 + 주간 리포트 + 모닝 리딩</td><td>전체 매출의 55%</td></tr>
+        <tr><td class="cell-highlight">Premium (v1.5)</td><td>12,900원/월</td><td>사주 연동 + AI 월간 운세 + 프리미엄 스프레드</td><td>향후 확장</td></tr>
+      </tbody>
+    </table>
+
+    <h2>수익 시뮬레이션</h2>
+    <div class="card-grid card-grid-2" style="margin-top:14px;">
+      <div class="card card-gold">
+        <div class="card-title" style="text-align:center;">6개월 후</div>
+        <div style="text-align:center; margin:12px 0;">
+          <div class="stat-number" style="font-size:18pt;">MAU 15만</div>
+        </div>
+        <table style="margin:0;">
+          <tbody>
+            <tr><td>유료 전환율</td><td style="text-align:right; color:var(--accent-gold);">5%</td></tr>
+            <tr><td>유료 사용자</td><td style="text-align:right; color:var(--accent-gold);">7,500명</td></tr>
+            <tr><td>월 구독 비율</td><td style="text-align:right;">60%</td></tr>
+            <tr><td>건당 결제 비율</td><td style="text-align:right;">40%</td></tr>
+            <tr style="border-top:2px solid rgba(212,165,116,0.2);"><td style="font-weight:600;">월 매출</td><td style="text-align:right; color:var(--accent-gold); font-weight:700; font-size:11pt;">약 3,000만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card card-gold">
+        <div class="card-title" style="text-align:center;">12개월 후</div>
+        <div style="text-align:center; margin:12px 0;">
+          <div class="stat-number" style="font-size:18pt;">MAU 50만</div>
+        </div>
+        <table style="margin:0;">
+          <tbody>
+            <tr><td>유료 전환율</td><td style="text-align:right; color:var(--accent-gold);">7%</td></tr>
+            <tr><td>유료 사용자</td><td style="text-align:right; color:var(--accent-gold);">35,000명</td></tr>
+            <tr><td>월 구독 비율</td><td style="text-align:right;">65%</td></tr>
+            <tr><td>건당 결제 비율</td><td style="text-align:right;">35%</td></tr>
+            <tr style="border-top:2px solid rgba(212,165,116,0.2);"><td style="font-weight:600;">연 매출</td><td style="text-align:right; color:var(--accent-gold); font-weight:700; font-size:11pt;">약 15억원</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2>BEP (손익분기점) 분석</h2>
+    <div class="card">
+      <div class="two-col" style="gap:20px;">
+        <div>
+          <h4 class="mt-0">월 고정비</h4>
+          <table style="margin:0;">
+            <tbody>
+              <tr><td>AI API 비용 (GPT-4o)</td><td style="text-align:right;">800만원</td></tr>
+              <tr><td>서버/인프라</td><td style="text-align:right;">200만원</td></tr>
+              <tr><td>인건비 (2명)</td><td style="text-align:right;">600만원</td></tr>
+              <tr><td>마케팅</td><td style="text-align:right;">400만원</td></tr>
+              <tr style="border-top:2px solid rgba(212,165,116,0.2);"><td style="font-weight:600;">합계</td><td style="text-align:right; color:var(--accent-gold); font-weight:700;">2,000만원/월</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h4 class="mt-0">BEP 시점</h4>
+          <div class="stat-card" style="border-color:rgba(212,165,116,0.2);">
+            <div class="stat-number" style="font-size:20pt;">MAU 5만</div>
+            <div class="stat-label">손익분기 사용자 수</div>
+            <div class="stat-sub">유료 전환율 5% 기준</div>
+          </div>
+          <p class="text-sm" style="color:var(--text-secondary); margin-top:8px;">
+            유료 사용자 2,500명 × ARPU 8,000원 = 월 2,000만원.<br>
+            출시 후 <strong class="gold">3~4개월</strong> 내 달성 목표.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h2>매출 성장 전망</h2>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Month 1</div>
+        <div class="bar-track"><div class="bar-fill purple" style="width:5%;">500만</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Month 3</div>
+        <div class="bar-track"><div class="bar-fill purple" style="width:13%;">1,300만</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Month 6</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width:30%;">3,000만</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Month 9</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width:55%;">7,000만</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Month 12</div>
+        <div class="bar-track"><div class="bar-fill gold" style="width:100%;">1.25억</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>11</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     09. Go-to-Market 전략
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">09 — Go-to-Market</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 09</span>Go-to-Market 전략</h1>
+
+    <div class="section-intro">
+      씨앗을 심고, 발아시키고, 성장시킨다. 3단계 GTM 전략.
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-title">Phase 1 — 씨앗 (사전등록)</div>
+        <div class="tl-period">출시 8주 전 ~ 출시일</div>
+        <div class="tl-desc">
+          <div class="card" style="margin-top:8px;">
+            <div class="two-col" style="gap:16px;">
+              <div>
+                <h4 class="mt-0">채널 전략</h4>
+                <ul class="feature-list">
+                  <li><strong>인스타그램 티저</strong> — 타로 감성 콘텐츠 + "곧 만나요" 예고</li>
+                  <li><strong>틱톡 숏폼</strong> — "오늘의 카드" 시리즈 (매일 1개)</li>
+                  <li><strong>사전등록 랜딩페이지</strong> — 이메일 수집 + 얼리버드 혜택</li>
+                  <li><strong>타로 커뮤니티</strong> — 네이버 카페, 에브리타임 등 시딩</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="mt-0">KPI</h4>
+                <table style="margin:0;">
+                  <tbody>
+                    <tr><td>사전등록</td><td style="text-align:right; color:var(--accent-gold);">10,000명</td></tr>
+                    <tr><td>인스타 팔로워</td><td style="text-align:right; color:var(--accent-gold);">5,000명</td></tr>
+                    <tr><td>틱톡 영상 조회</td><td style="text-align:right; color:var(--accent-gold);">100만+</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-title">Phase 2 — 발아 (출시)</div>
+        <div class="tl-period">출시 후 1~3개월</div>
+        <div class="tl-desc">
+          <div class="card" style="margin-top:8px;">
+            <div class="two-col" style="gap:16px;">
+              <div>
+                <h4 class="mt-0">런칭 전략</h4>
+                <ul class="feature-list">
+                  <li><strong>앱스토어 피처링</strong> — 애플/구글 에디터 추천 타겟</li>
+                  <li><strong>인플루언서</strong> — 타로/심리 크리에이터 10명 협업</li>
+                  <li><strong>PR</strong> — 테크 미디어 보도자료 (AI + 타로 신선함)</li>
+                  <li><strong>바이럴 루프</strong> — 결과 공유 카드 (인스타 스토리)</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="mt-0">KPI</h4>
+                <table style="margin:0;">
+                  <tbody>
+                    <tr><td>다운로드</td><td style="text-align:right; color:var(--accent-gold);">50,000</td></tr>
+                    <tr><td>DAU/MAU</td><td style="text-align:right; color:var(--accent-gold);">35%+</td></tr>
+                    <tr><td>D7 리텐션</td><td style="text-align:right; color:var(--accent-gold);">40%+</td></tr>
+                    <tr><td>유료 전환</td><td style="text-align:right; color:var(--accent-gold);">3%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-title">Phase 3 — 성장</div>
+        <div class="tl-period">출시 후 4~12개월</div>
+        <div class="tl-desc">
+          <div class="card" style="margin-top:8px;">
+            <div class="two-col" style="gap:16px;">
+              <div>
+                <h4 class="mt-0">확장 전략</h4>
+                <ul class="feature-list">
+                  <li><strong>퍼포먼스 마케팅</strong> — CPI 최적화 (구글/메타 광고)</li>
+                  <li><strong>콘텐츠 마케팅</strong> — 블로그 SEO (타로 키워드)</li>
+                  <li><strong>파트너십</strong> — MBTI/심리 앱과 콜라보</li>
+                  <li><strong>시즌 이벤트</strong> — 신년 운세, 밸런타인 특별 리딩</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="mt-0">KPI</h4>
+                <table style="margin:0;">
+                  <tbody>
+                    <tr><td>MAU</td><td style="text-align:right; color:var(--accent-gold);">50만</td></tr>
+                    <tr><td>유료 전환</td><td style="text-align:right; color:var(--accent-gold);">7%</td></tr>
+                    <tr><td>월 매출</td><td style="text-align:right; color:var(--accent-gold);">1억+</td></tr>
+                    <tr><td>NPS</td><td style="text-align:right; color:var(--accent-gold);">50+</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="hl-title">바이럴 성장 엔진</div>
+      <p style="margin:0; font-size:9pt; color:var(--text-secondary);">
+        타로 결과 공유 카드(인스타 스토리 최적화)가 유기적 성장의 핵심입니다.
+        공유 카드에 <strong class="gold">"나도 해보기"</strong> 딥링크를 삽입하여 K-factor 1.2 이상을 목표로 합니다.
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>12</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     10. 로드맵
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">10 — 로드맵</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 10</span>로드맵</h1>
+
+    <div class="section-intro">
+      MVP에서 글로벌까지. 단계별로 검증하며 확장합니다.
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-title">MVP — 핵심 가치 검증</div>
+        <div class="tl-period">6~8주 (2026 Q2)</div>
+        <div class="tl-desc">
+          <div class="card" style="margin-top:8px;">
+            <div class="two-col">
+              <div>
+                <h4 class="mt-0">포함 기능</h4>
+                <ul class="feature-list">
+                  <li>오늘의 카드 (데일리 1카드 리딩)</li>
+                  <li>3카드 스프레드 리딩</li>
+                  <li>루나 AI 채팅 상담</li>
+                  <li>카드 뒤집기 애니메이션</li>
+                  <li>결과 SNS 공유</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="mt-0">제외 기능</h4>
+                <ul class="feature-list" style="color:var(--text-muted);">
+                  <li>사주 연동</li>
+                  <li>MBTI 연동</li>
+                  <li>주간/월간 리포트</li>
+                  <li>결제 시스템 (초기 무료)</li>
+                </ul>
+                <h4>검증 지표</h4>
+                <p class="text-sm muted">D7 리텐션 30%+, 일 평균 리딩 2회+</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-title">v1.0 — 정식 출시</div>
+        <div class="tl-period">MVP 후 4주 (2026 Q3)</div>
+        <div class="tl-desc">
+          <div class="card" style="margin-top:8px;">
+            <ul class="feature-list">
+              <li>결제 시스템 (건당 + 월 패스)</li>
+              <li>MBTI 연동 해석</li>
+              <li>주간 리포트</li>
+              <li>모닝 리딩 푸시 알림</li>
+              <li>마이페이지 (리딩 히스토리, 통계)</li>
+              <li>앱스토어/구글플레이 출시</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-title">v1.5 — 사주 연동</div>
+        <div class="tl-period">v1.0 후 8주 (2026 Q4)</div>
+        <div class="tl-desc">
+          <div class="card" style="margin-top:8px;">
+            <ul class="feature-list">
+              <li><strong class="gold">사주 × 타로 통합 해석</strong> — 대운/세운과 카드 메시지 교차 검증</li>
+              <li>월간 운세 리포트</li>
+              <li>Premium 구독 (12,900원/월)</li>
+              <li>역술가 검증 완료한 사주 해석 로직 (RAG)</li>
+              <li>운세 캘린더 (길일 표시)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-title">v2.0 — 글로벌 확장</div>
+        <div class="tl-period">2027 Q1~Q2</div>
+        <div class="tl-desc">
+          <div class="card" style="margin-top:8px;">
+            <ul class="feature-list">
+              <li><strong class="gold">다국어 지원</strong> — 영어, 일본어, 중국어 (번체)</li>
+              <li>글로벌 점술 체계 통합 (서양 점성술, 일본 운세 등)</li>
+              <li>소셜 기능 (친구와 궁합, 그룹 리딩)</li>
+              <li>크리에이터 플랫폼 (전문가 상담 연동)</li>
+              <li>Apple Watch / 위젯 대응</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <div class="hl-title">기술 로드맵 병행</div>
+      <p style="margin:0; font-size:9pt; color:var(--text-secondary);">
+        <span class="tag">v1.0</span> GPT-4o 기반 → <span class="tag">v1.5</span> RAG + 사주 데이터 파이프라인 → <span class="tag">v2.0</span> Fine-tuned 모델 + 다국어 프롬프트
+      </p>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>13</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     11. 리스크 & 대응
+     ============================================================ -->
+<div class="page">
+  <div class="page-header">
+    <span class="logo">TARORO</span>
+    <span class="chapter">11 — 리스크 &amp; 대응</span>
+  </div>
+  <div class="content">
+    <h1><span class="chapter-num">CHAPTER 11</span>리스크 &amp; 대응</h1>
+
+    <div class="section-intro">
+      사전에 식별한 리스크와 대응 전략. 지속 가능한 성장을 위한 안전장치입니다.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:8%;">위험도</th>
+          <th style="width:18%;">리스크</th>
+          <th style="width:32%;">상세</th>
+          <th style="width:42%;">대응 전략</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="risk-high">HIGH</span></td>
+          <td class="cell-highlight">AI API 비용</td>
+          <td>사용자 증가 시 GPT-4o API 비용 급증. MAU 50만 시 월 3,000만원+ 예상.</td>
+          <td>
+            <ul class="feature-list" style="margin:0;">
+              <li>GPT-4o-mini 혼용 (단순 질문은 mini, 심층은 4o)</li>
+              <li>프롬프트 토큰 최적화 (캐싱, 압축)</li>
+              <li>자체 Fine-tuned 모델 개발 (v2.0)</li>
+              <li>무료 사용자 일일 리딩 횟수 제한</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="risk-high">HIGH</span></td>
+          <td class="cell-highlight">경쟁 대응</td>
+          <td>마이타로 등 기존 앱이 AI 해석 품질을 빠르게 개선할 가능성.</td>
+          <td>
+            <ul class="feature-list" style="margin:0;">
+              <li>프롬프트 엔지니어링은 쉽게 복제 불가 (경험 기반)</li>
+              <li>사주 × 타로 연동 = 기술적 해자 (moat)</li>
+              <li>브랜드 + UX로 차별화 (루나 캐릭터 팬덤)</li>
+              <li>빠른 실행 속도로 선점 효과 확보</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="risk-medium">MED</span></td>
+          <td class="cell-highlight">전문가 반발</td>
+          <td>전통 점술가/역술가 커뮤니티에서 "AI가 타로를 한다"에 대한 반감.</td>
+          <td>
+            <ul class="feature-list" style="margin:0;">
+              <li>"AI는 도구, 해석의 영감을 주는 매개체"로 포지셔닝</li>
+              <li>v2.0에서 전문가 상담 연동 (상생 구조)</li>
+              <li>역술가 자문단 운영 (사주 연동 검증)</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="risk-medium">MED</span></td>
+          <td class="cell-highlight">AI 환각 (Hallucination)</td>
+          <td>AI가 타로 해석에서 잘못된 카드 의미를 생성하거나, 위험한 조언을 할 가능성.</td>
+          <td>
+            <ul class="feature-list" style="margin:0;">
+              <li>카드별 의미 데이터베이스 + RAG 검증</li>
+              <li>금지 키워드 필터 (의료/법률/재무/자해)</li>
+              <li>전문가 피드백 루프 (월간 해석 품질 검토)</li>
+              <li>사용자 신고 시스템 + 빠른 프롬프트 패치</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="risk-medium">MED</span></td>
+          <td class="cell-highlight">규제 리스크</td>
+          <td>점술/운세 서비스에 대한 향후 규제 강화 가능성.</td>
+          <td>
+            <ul class="feature-list" style="margin:0;">
+              <li>"엔터테인먼트/자기탐색 서비스"로 명확히 분류</li>
+              <li>모든 해석에 "참고용" 면책 고지 포함</li>
+              <li>의료/법률 자문 금지 규칙 엄격 적용</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="risk-low">LOW</span></td>
+          <td class="cell-highlight">사용자 의존성</td>
+          <td>사용자가 타로에 과도하게 의존하는 윤리적 문제.</td>
+          <td>
+            <ul class="feature-list" style="margin:0;">
+              <li>일일 리딩 횟수 소프트 제한 (3회 이상 시 안내)</li>
+              <li>"카드는 방향을 제안할 뿐, 결정은 당신의 것" 메시지</li>
+              <li>전문 상담 연결 안내 (심리상담센터, 1393)</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+
+    <h2>핵심 리스크 완화 매트릭스</h2>
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <div class="card-title">🛡️ 기술적 해자 (Moat)</div>
+        <ol class="num-list">
+          <li><strong>프롬프트 엔지니어링</strong> — 단순 복사 불가한 해석 품질</li>
+          <li><strong>사주 × 타로 RAG</strong> — 역술가 검증 데이터 기반</li>
+          <li><strong>루나 캐릭터</strong> — 감정적 유대감, 팬덤 형성</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="card-title">📐 윤리 가이드라인</div>
+        <ol class="num-list">
+          <li><strong>100% 확정 예언 금지</strong> — "~할 가능성이 높아요"</li>
+          <li><strong>전문 영역 안내</strong> — 의료/법률/재무 → 전문가 연결</li>
+          <li><strong>과의존 방지</strong> — 리딩 횟수 알림 + 자기결정 강조</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span>14</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     CLOSING PAGE
+     ============================================================ -->
+<div class="page cover" style="page-break-after:auto;">
+  <div class="stars">
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+    <div class="star"></div><div class="star"></div><div class="star"></div>
+  </div>
+  <div class="cover-content">
+    <div class="cover-moon">✨</div>
+    <div class="cover-divider-top"></div>
+    <div style="font-family:'Playfair Display',serif; font-size:18pt; color:var(--accent-gold); margin-bottom:16px; letter-spacing:4px;">Thank You</div>
+    <div style="font-size:11pt; color:var(--text-primary); margin-bottom:8px;">타로로와 함께 새로운 시작을 만들어 가겠습니다.</div>
+    <div style="font-size:9pt; color:var(--text-secondary); margin-bottom:40px; line-height:1.8;">
+      매일 아침, 당신만의 카드를 뽑아보세요.<br>
+      루나가 오늘의 이야기를 들려드립니다.
+    </div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <strong>Contact</strong>&nbsp;&nbsp;엔시온 본부<br>
+      <strong>Date</strong>&nbsp;&nbsp;2026.03.20<br>
+      <strong>Version</strong>&nbsp;&nbsp;v1.0
+    </div>
+    <div class="cover-badge" style="margin-top:30px;">TARORO — AI TAROT READING SERVICE</div>
+  </div>
+  <div class="page-footer">
+    <span>TARORO — Confidential</span>
+    <span></span>
+  </div>
+</div>
+
+</body>
+</html>
